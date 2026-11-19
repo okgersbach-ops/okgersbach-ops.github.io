@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://okgersbach-ops.github.io/sitemap.xml
