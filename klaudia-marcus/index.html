@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaudia &amp; Marcus</title>
+<meta name="description" content="Klaudia & Marcus — Bela-Bela, November 2026. Teaser film and preview photos.">
+<meta property="og:title" content="Klaudia & Marcus — The Weekend">
+<meta property="og:description" content="A first look at the weekend. Teaser film and preview photos.">
+<meta property="og:image" content="media/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f5eee4; --sand:#e9dccb; --terra:#b5603f; --terra-d:#8e4529;
+  --ink:#2b2320; --muted:#7a6a60; --line:rgba(43,35,32,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:300 17px/1.7 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:0 16px}
+.hero-bg{position:absolute;inset:0;
+  background:#3b2420 url(media/hero.jpg) center/cover;
+  transform:scale(1.06);animation:drift 18s ease-out forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.55))}
+@keyframes drift{to{transform:scale(1)}}
+.hero-inner{position:relative;z-index:1;animation:rise 1.6s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:.42em;text-transform:uppercase;font-size:12px;opacity:.9}
+.hero h1{font-weight:400;font-size:clamp(54px,12vw,148px);line-height:.95;margin:22px 0 18px}
+.hero h1 em{font-style:italic;font-size:.6em;vertical-align:.18em;padding:0 .12em}
+.hero .date{letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:1;font-size:11px;letter-spacing:.35em;text-transform:uppercase;text-decoration:none;opacity:.85}
+.scroll::after{content:"";display:block;width:1px;height:42px;background:#fff;margin:12px auto 0;animation:line 2.2s infinite}
+@keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* LAYOUT */
+section{padding:clamp(72px,11vw,130px) 16px}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:640px;margin:0 auto;text-align:center}
+.eyebrow{color:var(--terra);letter-spacing:.34em;text-transform:uppercase;font-size:12px;font-weight:500}
+h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:14px 0 18px}
+p.lead{color:var(--muted);font-size:18px}
+
+/* PREVIEW NOTE */
+.note{background:var(--sand)}
+.note .badge{display:inline-block;border:1px solid var(--terra);color:var(--terra);border-radius:99px;padding:6px 16px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:6px}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px;text-align:left}
+.roadmap div{background:var(--sand);padding:22px 20px}
+.roadmap b{display:block;font-weight:500;font-size:14px;letter-spacing:.08em}
+.roadmap span{font-size:13px;color:var(--muted)}
+.roadmap .now b{color:var(--terra)}
+
+/* FILM */
+.film-frame{position:relative;margin-top:44px;aspect-ratio:16/9;background:#1d1714;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,30,20,.5)}
+.film-frame video{width:100%;height:100%;object-fit:cover}
+.film-ph{position:absolute;inset:0;display:grid;place-items:center;color:#e9dccb;text-align:center;font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font:500 13px "Jost",sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--terra);background:var(--terra);color:#fff;transition:.25s}
+.btn:hover{background:var(--terra-d);border-color:var(--terra-d)}
+.btn.ghost{background:transparent;color:var(--terra)}
+.btn.ghost:hover{background:var(--terra);color:#fff}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* GALLERY */
+.gallery{columns:3 260px;column-gap:14px;margin-top:44px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;cursor:zoom-in;overflow:hidden;border-radius:3px;background:var(--sand)}
+.gallery img{width:100%;transition:transform .8s}
+.gallery figure:hover img{transform:scale(1.03)}
+.ph{display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+
+/* COMING SOON */
+.soon{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.card{border:1px solid var(--line);padding:38px 30px;text-align:center;border-radius:4px}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:30px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.pill{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra)}
+
+/* SHARE + FOOTER */
+.share{background:var(--terra);color:#fff;text-align:center}
+.share h2{color:#fff}
+.share p{opacity:.85}
+.share .btn{background:#fff;color:var(--terra);border-color:#fff}
+.share .btn:hover{background:var(--cream)}
+footer{text-align:center;padding:48px 16px;font-size:13px;color:var(--muted);letter-spacing:.06em}
+footer .brand{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ink);letter-spacing:.04em}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(20,14,12,.94);display:none;place-items:center;z-index:50;padding:16px}
+.lb.open{display:grid}
+.lb img{max-height:86vh;max-width:100%;border-radius:2px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:10px 16px;opacity:.8}
+.lb .x{top:10px;right:10px}.lb .p{left:4px;top:50%}.lb .n{right:4px;top:50%}
+.lb a.dl{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:700px){.roadmap,.soon{grid-template-columns:1fr}.lb .p,.lb .n{top:auto;bottom:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="kicker">The Weekend · Bela-Bela</div>
+    <h1 class="serif">Klaudia <em>&amp;</em> Marcus</h1>
+    <div class="date">November 2026</div>
+  </div>
+  <a class="scroll" href="#preview">A first look</a>
+</header>
+
+<section class="note" id="preview">
+  <div class="narrow reveal">
+    <span class="badge">Preview</span>
+    <h2>A little taste while you wait</h2>
+    <p class="lead">While we finish your final images and film, here's a teaser in the meantime, so you can get a little taste of what it all looks like.</p>
+  </div>
+</section>
+
+<section id="teaser">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow">Teaser film</div>
+      <h2>The weekend, in a minute</h2>
+    </div>
+    <div class="film-frame reveal">
+      <!-- Web copy (1080p, under 100 MB) lives in the repo; the 4K master is a release download -->
+      <video id="teaser-video" controls playsinline preload="metadata" poster="media/teaser-poster.jpg">
+        <source src="media/teaser-1080p.mp4" type="video/mp4">
+      </video>
+      <div class="film-ph" id="film-ph">Teaser film coming soon</div>
+    </div>
+    <div class="actions reveal">
+      <a class="btn" href="#" data-dl="teaser4k" aria-disabled="true">Download in 4K</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--sand)" id="photos">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow">Preview photos</div>
+      <h2>A few favourites</h2>
+      <p class="lead">Tap any photo to view it larger.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+
+<section class="share">
+  <div class="narrow reveal">
+    <h2>Share the weekend</h2>
+    <p>Send this page to everyone who was there.</p>
+    <div class="actions"><button class="btn" id="share-btn">Share this page</button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Bridging Media</div>
+  <div>Filmed &amp; photographed by Owen and Luke Bothas</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="p" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="n" aria-label="Next">›</button>
+  <a class="dl" download>Download photo</a>
+</div>
+
+<script>
+/* ===== EDIT HERE =====
+   Photos: put web-sized JPGs (about 2000px long edge) in media/photos/ and list them.
+   Downloads: paste GitHub release links when ready (empty = button stays disabled). */
+const PHOTOS = [
+  "media/photos/01-DSC07140.jpg",
+  "media/photos/02-DSC04466.jpg",
+  "media/photos/03-DSC04899.jpg",
+  "media/photos/04-DSC06846.jpg",
+  "media/photos/05-DSC08148.jpg",
+  "media/photos/06-DSC04480.jpg",
+  "media/photos/07-DSC07634.jpg",
+  "media/photos/08-DSC07961.jpg",
+  "media/photos/09-DSC05721.jpg",
+  "media/photos/10-DSC04959.jpg",
+  "media/photos/11-DSC06271.jpg",
+  "media/photos/12-DSC06336.jpg",
+];
+const DOWNLOADS = {
+  teaser4k: "https://we.tl/t-aALxE6OLxBRnKzOF", // e.g. https://github.com/USER/REPO/releases/download/v1/Teaser_4K.mp4
+  photos:   "",
+  film:     ""
+};
+/* ===================== */
+
+// Downloads
+document.querySelectorAll("[data-dl]").forEach(a=>{
+  const url = DOWNLOADS[a.dataset.dl];
+  if(!url){ a.style.display="none"; return; }
+  if(url){ a.href=url; a.removeAttribute("aria-disabled");
+    if(a.textContent.includes("soon")) a.textContent = a.dataset.dl==="film" ? "Download the film" : "Download all photos"; }
+});
+
+// Teaser placeholder
+const vid=document.getElementById("teaser-video"), ph=document.getElementById("film-ph");
+vid.addEventListener("loadedmetadata",()=>ph.remove());
+vid.querySelector("source").addEventListener("error",()=>vid.style.visibility="hidden");
+
+// Gallery
+const g=document.getElementById("gallery");
+if(PHOTOS.length)document.getElementById('photos').hidden=false;
+const list = PHOTOS.length ? PHOTOS : Array.from({length:9},()=>null);
+list.forEach((src,i)=>{
+  const f=document.createElement("figure"); f.className="reveal";
+  if(src){ const im=new Image(); im.src=src; im.loading="lazy"; im.alt="Preview photo "+(i+1); f.appendChild(im); f.onclick=()=>openLb(i); }
+  else { f.className+=" ph"; f.style.aspectRatio=[ "4/5","3/2","1/1" ][i%3]; f.textContent="Preview photo"; f.style.cursor="default"; }
+  g.appendChild(f);
+});
+
+// Lightbox
+const lb=document.getElementById("lb"), lbi=lb.querySelector("img"), lbd=lb.querySelector(".dl"); let cur=0;
+function openLb(i){cur=i;lbi.src=PHOTOS[i];lbd.href=PHOTOS[i];lb.classList.add("open")}
+function step(d){if(!PHOTOS.length)return;openLb((cur+d+PHOTOS.length)%PHOTOS.length)}
+lb.querySelector(".x").onclick=()=>lb.classList.remove("open");
+lb.querySelector(".p").onclick=()=>step(-1);
+lb.querySelector(".n").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")lb.classList.remove("open"); if(e.key==="ArrowLeft")step(-1); if(e.key==="ArrowRight")step(1)});
+
+// Share
+document.getElementById("share-btn").onclick=async e=>{
+  const data={title:"Klaudia & Marcus",text:"A first look at the weekend",url:location.href};
+  try{ if(navigator.share){await navigator.share(data);return}
+    await navigator.clipboard.writeText(location.href); e.target.textContent="Link copied";
+  }catch(_){}
+};
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
