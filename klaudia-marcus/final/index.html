@@ -93,6 +93,9 @@ footer .brand{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--
 .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .slot{position:absolute;inset:0;background:center/cover;display:grid;place-items:center;text-align:center}
 .slot::before{content:"";position:absolute;inset:0;background:rgba(25,14,10,.55)}
+button.slot{border:0;padding:clamp(14px,2.6vw,30px);place-items:end start;width:100%;height:100%;cursor:pointer}button.slot::before{background:rgba(25,14,10,.22);transition:background .25s}button.slot:hover::before{background:rgba(25,14,10,.08)}
+.slot i{position:relative;width:clamp(56px,8vw,88px);aspect-ratio:1;border-radius:50%;background:#f5eee4}
+.slot i::after{content:"";position:absolute;left:41%;top:30%;border-left:clamp(18px,2.6vw,28px) solid var(--terra-d);border-top:clamp(12px,1.7vw,19px) solid transparent;border-bottom:clamp(12px,1.7vw,19px) solid transparent}
 .slot span{position:relative;font:italic 400 clamp(26px,5vw,46px)/1.2 "Cormorant Garamond",serif;color:#fff}
 /* JUMP BAR */
 .jump{position:sticky;top:0;z-index:20;background:rgba(245,238,228,.96);border-bottom:1px solid var(--line);display:flex;gap:26px;overflow-x:auto;padding:0 20px;scrollbar-width:none;white-space:nowrap}
@@ -140,8 +143,8 @@ body.lock{overflow:hidden}
 
 <section class="film-dark" id="film">
   <div class="wrap">
-    <div class="narrow reveal"><h2>The full film</h2><p class="lead" id="film-note">Your whole weekend, start to finish. It will be right here soon.</p></div>
-    <div class="film-frame reveal" id="film-frame"><div class="slot" style="background-image:url(../media/all/f/DSC08148.jpg)"><span>Coming soon</span></div></div>
+    <div class="narrow reveal"><h2>The full film</h2><p class="lead" id="film-note">Your whole weekend, start to finish.</p></div>
+    <div class="film-frame reveal" id="film-frame"><button class="slot" id="film-play" aria-label="Play the full film" style="background-image:url(../media/all/f/DSC08268.jpg)"><i></i></button></div>
     <div class="actions"><a class="btn" id="film-dl" hidden>Download the film</a></div>
   </div>
 </section>
@@ -176,18 +179,18 @@ body.lock{overflow:hidden}
 
 <script>
 /* ===== EDIT HERE =====
-   film: paste a YouTube or Vimeo link, or a direct .mp4 link. Empty = "Coming soon".
+   film: paste a YouTube or Vimeo link, or a direct .mp4 link. 
    filmDownload: a download link for the film. Empty = no button. */
-const FILM = { film: "", filmDownload: "" };
+const FILM = { film: "https://youtu.be/DukB1XO26iQ", filmDownload: "" };
 /* ===================== */
 const $=s=>document.querySelector(s);
 if(FILM.film){
   const u=FILM.film, y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/), v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/), f=$("#film-frame");
   let el;
-  if(y||v){ el=document.createElement("iframe"); el.allow="autoplay; fullscreen; picture-in-picture"; el.allowFullscreen=true; el.title="The full film";
-    el.src=y?"https://www.youtube-nocookie.com/embed/"+y[1]+"?rel=0":"https://player.vimeo.com/video/"+v[1]+(v[2]?"?h="+v[2]:""); }
+  if(y||v){ el=document.createElement("iframe"); el.allow="autoplay; fullscreen; picture-in-picture"; el.allowFullscreen=true; el.title="The full film"; el.referrerPolicy="strict-origin-when-cross-origin";
+    el.src=y?"https://www.youtube-nocookie.com/embed/"+y[1]+"?rel=0&autoplay=1&playsinline=1":"https://player.vimeo.com/video/"+v[1]+(v[2]?"?h="+v[2]:""); }
   else { el=document.createElement("video"); el.controls=true; el.playsInline=true; el.preload="metadata"; el.src=u; }
-  f.replaceChildren(el); $("#film-note").textContent="Your whole weekend, start to finish.";
+  $("#film-play").onclick=()=>{ f.replaceChildren(el); el.focus(); if(el.play) el.play(); };
 }
 if(FILM.filmDownload){ const a=$("#film-dl"); a.href=FILM.filmDownload; a.hidden=false; }
 
