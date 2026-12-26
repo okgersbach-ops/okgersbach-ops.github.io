@@ -184,13 +184,17 @@ body.lock{overflow:hidden}
 const FILM = { film: "https://youtu.be/DukB1XO26iQ", filmDownload: "" };
 /* ===================== */
 const $=s=>document.querySelector(s);
+// YouTube adds its own captions; the film already has some, so start with YouTube's off
+function quiet(el){ let done=0; const off=p=>{ try{ p.unloadModule("captions"); p.setOption("captions","track",{}); }catch(_){} };
+  window.onYouTubeIframeAPIReady=()=>new YT.Player(el,{events:{ onReady:e=>off(e.target), onApiChange:e=>{ if(done++<2) off(e.target) }, onStateChange:e=>{ if(e.data===1&&done<3){ done=3; off(e.target) } } }});
+  const t=document.createElement("script"); t.src="https://www.youtube.com/iframe_api"; document.head.append(t); }
 if(FILM.film){
   const u=FILM.film, y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/), v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/), f=$("#film-frame");
   let el;
   if(y||v){ el=document.createElement("iframe"); el.allow="autoplay; fullscreen; picture-in-picture"; el.allowFullscreen=true; el.title="The full film"; el.referrerPolicy="strict-origin-when-cross-origin";
-    el.src=y?"https://www.youtube-nocookie.com/embed/"+y[1]+"?rel=0&autoplay=1&playsinline=1":"https://player.vimeo.com/video/"+v[1]+(v[2]?"?h="+v[2]:""); }
+    el.src=y?"https://www.youtube-nocookie.com/embed/"+y[1]+"?rel=0&autoplay=1&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(location.origin):"https://player.vimeo.com/video/"+v[1]+(v[2]?"?h="+v[2]:""); }
   else { el=document.createElement("video"); el.controls=true; el.playsInline=true; el.preload="metadata"; el.src=u; }
-  $("#film-play").onclick=()=>{ f.replaceChildren(el); el.focus(); if(el.play) el.play(); };
+  $("#film-play").onclick=()=>{ f.replaceChildren(el); el.focus(); if(el.play) el.play(); if(y) quiet(el); };
 }
 if(FILM.filmDownload){ const a=$("#film-dl"); a.href=FILM.filmDownload; a.hidden=false; }
 
