@@ -147,7 +147,8 @@ button.slot{border:0;padding:clamp(14px,2.6vw,30px);place-items:end start;width:
 #film .wrap{max-width:1240px}
 #sneak .film-frame{width:min(100%,820px,calc((100svh - 330px)*16/9))}
 #sneak .rows{margin-top:clamp(20px,2.4vw,30px)}
-#film .actions{margin-top:0}
+#film .actions{margin-top:clamp(22px,2.4vw,30px)}#film .actions:not(:has(a:not([hidden]))){display:none}
+.dl-note{text-align:center;color:#cdb9a8;font-size:16px;line-height:1.5;margin-top:12px}
 .share{padding:clamp(48px,6vw,80px) 16px}
 /* PHOTO ROWS: sized by script, never cropped */
 .rows{display:flex;flex-wrap:wrap;gap:6px}
@@ -222,7 +223,8 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="narrow reveal"><h2>The full film</h2><p class="lead" id="film-note">Your whole weekend, start to finish.</p></div>
     <div class="film-frame reveal" id="film-frame"><button class="slot" id="film-play" aria-label="Play the full film" style="background-image:url(../media/all/f/DSC08268.jpg)"><i></i></button></div>
-    <div class="actions"><a class="btn" id="film-dl" hidden>Download the film</a></div>
+    <div class="actions"><a class="btn" id="film-dl" target="_blank" rel="noopener" hidden>Download the film</a></div>
+    <p class="dl-note" id="film-dl-note" hidden></p>
   </div>
 </section>
 
@@ -250,8 +252,9 @@ body.lock{overflow:hidden}
 <script>
 /* ===== EDIT HERE =====
    film: paste a YouTube or Vimeo link, or a direct .mp4 link. 
-   filmDownload: a download link for the film. Empty = no button. */
-const FILM = { film: "https://youtu.be/DukB1XO26iQ", filmDownload: "" };
+   filmDownload: a download link for the film. Empty = no button.
+   filmDownloadEnds: when that link expires; the button hides itself then. Empty = never. */
+const FILM = { film: "https://youtu.be/DukB1XO26iQ", filmDownload: "https://we.tl/t-ZOfTGj2bDveaNVgL", filmDownloadEnds: "2026-12-31T22:00:00+02:00", filmDownloadNote: "In 4K, plus a smaller version for your phone. Download it by 31 December, before the link expires." };
 /* ===================== */
 const $=s=>document.querySelector(s);
 // YouTube adds its own captions; the film already has some, so start with YouTube's off
@@ -266,7 +269,7 @@ if(FILM.film){
   else { el=document.createElement("video"); el.controls=true; el.playsInline=true; el.preload="metadata"; el.src=u; }
   $("#film-play").onclick=()=>{ f.replaceChildren(el); el.focus(); if(el.play) el.play(); if(y) quiet(el); };
 }
-if(FILM.filmDownload){ const a=$("#film-dl"); a.href=FILM.filmDownload; a.hidden=false; }
+if(FILM.filmDownload&&!(FILM.filmDownloadEnds&&Date.now()>Date.parse(FILM.filmDownloadEnds))){ const a=$("#film-dl"), t=$("#film-dl-note"); a.href=FILM.filmDownload; a.hidden=false; if(FILM.filmDownloadNote){ t.textContent=FILM.filmDownloadNote; t.hidden=false } }
 
 // Banner loop: phone or wide version, still picture if autoplay is blocked or motion is reduced
 (()=>{ const v=$("#loop"), b=$("#pause"); if(matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData)) return;
